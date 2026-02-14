@@ -39,7 +39,7 @@ export default function LoginPage() {
                 <div className="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded relative text-sm text-left" role="alert">
                     <strong className="font-bold block mb-1">Note:</strong>
                     <ul className="list-disc pl-4 space-y-1">
-                        <li>If you <strong>already have an account</strong>, please click <u>"Already have an account? Sign in"</u> at the bottom.</li>
+                        <li>If you <strong>already have an account</strong>, please click <u>&quot;Already have an account? Sign in&quot;</u> at the bottom.</li>
                     </ul>
                 </div>
 
