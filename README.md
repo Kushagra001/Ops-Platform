@@ -67,8 +67,37 @@ Manage bookings, inventory, forms, and automation for your service business with
 - `src/lib`: Utilities and Supabase client.
 - `src/actions`: Server actions for data mutation.
 
+## Architecture
+
+### System Overview
+The Ops Platform is built as a monolithic Next.js application leveraging Server Actions for backend logic and Supabase for data persistence.
+
+-   **Frontend**: Next.js 14 (App Router), React, Tailwind CSS, Shadcn UI.
+-   **Backend**: Next.js Server Actions, Prisma ORM.
+-   **Database**: PostgreSQL (via Supabase).
+-   **Authentication**: Supabase Auth (GitHub OAuth, Email/Password).
+-   **State Management**: React Server Components (RSC) & URL state.
+
+### Key Components
+-   **`src/app`**: Route handlers and page layouts.
+-   **`src/components`**: Reusable UI components (Atomic design).
+-   **`src/lib/db.ts`**: Prisma client singleton.
+-   **`src/actions`**: Server-side logic for Bookings, Inventory, and Forms.
+
 ## Deployment
 
-The easiest way to deploy is using [Vercel](https://vercel.com/):
+The application is deployed on [Vercel](https://vercel.com/) for optimal performance with Next.js.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyour-username%2Foperations-platform)
+### Steps to Deploy
+
+1.  **Push to GitHub**: Ensure your code is in a generic GitHub repository.
+2.  **Import to Vercel**: Connect your repository in the Vercel Dashboard.
+3.  **Configure Environment**: Add the following environment variables in Vercel:
+    -   `NEXT_PUBLIC_SUPABASE_URL`
+    -   `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+4.  **Deploy**: Click "Deploy". Vercel will build and serve the app.
+5.  **Post-Deployment**: Update your Supabase **Auth Redirect URLs** to include your production URL (e.g., `https://your-app.vercel.app/**`).
+
+**Detailed Guide**: See [DEPLOYMENT.md](./DEPLOYMENT.md) for a step-by-step walkthrough.
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FKushagra001%2FOps-Platform)
